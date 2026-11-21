@@ -1,0 +1,8 @@
+.git
+.venv
+results
+archive
+docs
+external
+**/__pycache__
+**/.DS_Store

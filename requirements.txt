@@ -1,0 +1,15 @@
+# Pinned environment used to produce results/final (Python 3.12).
+numpy==2.0.2
+pandas==2.2.2
+scipy==1.14.1
+scikit-learn==1.6.1
+xgboost==3.0.5
+torch==2.8.0
+matplotlib==3.10.0
+seaborn==0.13.2
+missingno==0.5.2
+shap==0.48.0
+optuna==4.5.0
+openpyxl==3.1.5
+PyYAML==6.0.2
+pytest==8.3.5

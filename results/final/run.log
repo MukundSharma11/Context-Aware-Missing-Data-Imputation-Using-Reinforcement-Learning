@@ -1,0 +1,94 @@
+22:10:49 INFO cmab_impute: master (1155, 7), 551 gaps | benchmark (339, 7), 223 masked cells
+22:10:51 INFO cmab_impute: baseline Mean   pooled RMSE 0.9340 | mean-of-columns RMSE 0.9174
+22:10:51 INFO cmab_impute: baseline Median pooled RMSE 1.0159 | mean-of-columns RMSE 0.9459
+22:10:51 INFO cmab_impute: baseline Mode   pooled RMSE 1.3490 | mean-of-columns RMSE 1.2540
+22:10:51 INFO cmab_impute: baseline KNN    pooled RMSE 0.6740 | mean-of-columns RMSE 0.6889
+22:10:52 INFO cmab_impute: baseline RF     pooled RMSE 0.6443 | mean-of-columns RMSE 0.6482
+22:10:53 INFO cmab_impute: baseline XGB    pooled RMSE 0.6687 | mean-of-columns RMSE 0.7358
+22:10:53 INFO cmab_impute: Training CMAB on the benchmark (30 episodes)
+22:12:50 INFO cmab_impute.agent: episode  0 | eps 0.950 | steps 100 | loss 1.4014 | arms [37, 42, 21]
+22:14:35 INFO cmab_impute.agent: episode  1 | eps 0.931 | steps 100 | loss 1.6504 | arms [36, 28, 36]
+22:16:36 INFO cmab_impute.agent: episode  2 | eps 0.912 | steps 100 | loss 1.3483 | arms [43, 32, 25]
+22:19:35 INFO cmab_impute.agent: episode  3 | eps 0.894 | steps 100 | loss 1.5171 | arms [35, 35, 30]
+22:22:54 INFO cmab_impute.agent: episode  4 | eps 0.876 | steps 100 | loss 1.4986 | arms [33, 41, 26]
+22:26:08 INFO cmab_impute.agent: episode  5 | eps 0.859 | steps 100 | loss 1.2577 | arms [33, 35, 32]
+22:27:40 INFO cmab_impute.agent: episode  6 | eps 0.842 | steps  50 | loss 1.3054 | arms [27, 13, 10]
+22:28:57 INFO cmab_impute.agent: episode  7 | eps 0.825 | steps  50 | loss 1.3768 | arms [16, 17, 17]
+22:30:25 INFO cmab_impute.agent: episode  8 | eps 0.808 | steps  50 | loss 1.1723 | arms [17, 21, 12]
+22:32:23 INFO cmab_impute.agent: episode  9 | eps 0.792 | steps  50 | loss 1.0759 | arms [23, 10, 17]
+22:34:22 INFO cmab_impute.agent: episode 10 | eps 0.776 | steps  50 | loss 1.3444 | arms [16, 22, 12]
+22:36:22 INFO cmab_impute.agent: episode 11 | eps 0.761 | steps  50 | loss 0.9814 | arms [25, 15, 10]
+22:38:25 INFO cmab_impute.agent: episode 12 | eps 0.745 | steps  50 | loss 1.1456 | arms [19, 21, 10]
+22:43:37 INFO cmab_impute.agent: episode 13 | eps 0.731 | steps  50 | loss 1.0355 | arms [21, 16, 13]
+22:46:58 INFO cmab_impute.agent: episode 14 | eps 0.716 | steps  50 | loss 0.9620 | arms [18, 17, 15]
+22:53:18 INFO cmab_impute.agent: episode 15 | eps 0.702 | steps  50 | loss 1.1149 | arms [19, 14, 17]
+22:55:46 INFO cmab_impute.agent: episode 16 | eps 0.688 | steps  50 | loss 1.0345 | arms [24, 13, 13]
+22:57:15 INFO cmab_impute.agent: episode 17 | eps 0.674 | steps  50 | loss 0.9639 | arms [19, 14, 17]
+22:58:00 INFO cmab_impute.agent: episode 18 | eps 0.660 | steps  20 | loss 0.9386 | arms [9, 5, 6]
+22:58:34 INFO cmab_impute.agent: episode 19 | eps 0.647 | steps  20 | loss 0.9622 | arms [7, 8, 5]
+22:59:21 INFO cmab_impute.agent: episode 20 | eps 0.634 | steps  20 | loss 1.0599 | arms [8, 5, 7]
+23:00:07 INFO cmab_impute.agent: episode 21 | eps 0.622 | steps  20 | loss 0.7704 | arms [7, 4, 9]
+23:00:59 INFO cmab_impute.agent: episode 22 | eps 0.609 | steps  20 | loss 0.9549 | arms [9, 5, 6]
+23:01:43 INFO cmab_impute.agent: episode 23 | eps 0.597 | steps  20 | loss 1.0379 | arms [8, 6, 6]
+23:02:13 INFO cmab_impute.agent: episode 24 | eps 0.585 | steps  20 | loss 0.6469 | arms [9, 5, 6]
+23:02:37 INFO cmab_impute.agent: episode 25 | eps 0.573 | steps  20 | loss 0.9000 | arms [11, 4, 5]
+23:03:02 INFO cmab_impute.agent: episode 26 | eps 0.562 | steps  20 | loss 0.8266 | arms [5, 9, 6]
+23:03:30 INFO cmab_impute.agent: episode 27 | eps 0.551 | steps  20 | loss 1.0513 | arms [3, 8, 9]
+23:03:57 INFO cmab_impute.agent: episode 28 | eps 0.540 | steps  20 | loss 1.2762 | arms [4, 7, 9]
+23:04:34 INFO cmab_impute.agent: episode 29 | eps 0.529 | steps  20 | loss 0.8765 | arms [9, 7, 4]
+23:05:54 INFO cmab_impute.agent: imputed 50 / 223 cells
+23:06:25 INFO cmab_impute.agent: imputed 100 / 223 cells
+23:06:56 INFO cmab_impute.agent: imputed 150 / 223 cells
+23:07:19 INFO cmab_impute.agent: imputed 200 / 223 cells
+23:07:30 INFO cmab_impute: CMAB pooled RMSE 0.6237 | mean-of-columns RMSE 0.5841
+23:07:34 INFO cmab_impute: Training CMAB on the master dataset and imputing its 551 gaps
+23:11:24 INFO cmab_impute.agent: episode  0 | eps 0.950 | steps 100 | loss 1.4202 | arms [35, 36, 29]
+23:14:11 INFO cmab_impute.agent: episode  1 | eps 0.931 | steps 100 | loss 1.2689 | arms [27, 41, 32]
+23:19:42 INFO cmab_impute.agent: episode  2 | eps 0.912 | steps 100 | loss 1.7854 | arms [34, 40, 26]
+23:22:55 INFO cmab_impute.agent: episode  3 | eps 0.894 | steps 100 | loss 1.2132 | arms [41, 28, 31]
+23:25:45 INFO cmab_impute.agent: episode  4 | eps 0.876 | steps 100 | loss 1.2869 | arms [45, 35, 20]
+23:28:48 INFO cmab_impute.agent: episode  5 | eps 0.859 | steps 100 | loss 1.3693 | arms [36, 31, 33]
+23:30:23 INFO cmab_impute.agent: episode  6 | eps 0.842 | steps  50 | loss 1.2606 | arms [21, 18, 11]
+23:32:02 INFO cmab_impute.agent: episode  7 | eps 0.825 | steps  50 | loss 1.1880 | arms [20, 12, 18]
+23:33:40 INFO cmab_impute.agent: episode  8 | eps 0.808 | steps  50 | loss 0.9745 | arms [21, 12, 17]
+23:35:16 INFO cmab_impute.agent: episode  9 | eps 0.792 | steps  50 | loss 1.3347 | arms [18, 17, 15]
+23:36:51 INFO cmab_impute.agent: episode 10 | eps 0.776 | steps  50 | loss 1.1470 | arms [26, 14, 10]
+23:38:36 INFO cmab_impute.agent: episode 11 | eps 0.761 | steps  50 | loss 1.0676 | arms [22, 18, 10]
+23:40:28 INFO cmab_impute.agent: episode 12 | eps 0.745 | steps  50 | loss 1.1151 | arms [21, 19, 10]
+23:41:59 INFO cmab_impute.agent: episode 13 | eps 0.731 | steps  50 | loss 0.9156 | arms [19, 15, 16]
+23:43:30 INFO cmab_impute.agent: episode 14 | eps 0.716 | steps  50 | loss 0.7813 | arms [15, 22, 13]
+23:45:05 INFO cmab_impute.agent: episode 15 | eps 0.702 | steps  50 | loss 1.1012 | arms [20, 11, 19]
+23:46:47 INFO cmab_impute.agent: episode 16 | eps 0.688 | steps  50 | loss 1.0450 | arms [18, 17, 15]
+23:48:15 INFO cmab_impute.agent: episode 17 | eps 0.674 | steps  50 | loss 0.8495 | arms [29, 10, 11]
+23:48:47 INFO cmab_impute.agent: episode 18 | eps 0.660 | steps  20 | loss 1.0455 | arms [9, 6, 5]
+23:49:21 INFO cmab_impute.agent: episode 19 | eps 0.647 | steps  20 | loss 0.9840 | arms [7, 10, 3]
+23:49:56 INFO cmab_impute.agent: episode 20 | eps 0.634 | steps  20 | loss 1.0837 | arms [7, 10, 3]
+23:50:33 INFO cmab_impute.agent: episode 21 | eps 0.622 | steps  20 | loss 0.9048 | arms [9, 5, 6]
+23:51:09 INFO cmab_impute.agent: episode 22 | eps 0.609 | steps  20 | loss 0.7759 | arms [10, 3, 7]
+23:51:50 INFO cmab_impute.agent: episode 23 | eps 0.597 | steps  20 | loss 0.7925 | arms [6, 4, 10]
+23:52:21 INFO cmab_impute.agent: episode 24 | eps 0.585 | steps  20 | loss 0.7893 | arms [6, 4, 10]
+23:52:59 INFO cmab_impute.agent: episode 25 | eps 0.573 | steps  20 | loss 0.8088 | arms [9, 4, 7]
+23:53:31 INFO cmab_impute.agent: episode 26 | eps 0.562 | steps  20 | loss 0.7916 | arms [9, 3, 8]
+23:54:01 INFO cmab_impute.agent: episode 27 | eps 0.551 | steps  20 | loss 0.6233 | arms [7, 4, 9]
+23:54:29 INFO cmab_impute.agent: episode 28 | eps 0.540 | steps  20 | loss 0.8660 | arms [6, 9, 5]
+23:54:58 INFO cmab_impute.agent: episode 29 | eps 0.529 | steps  20 | loss 0.7946 | arms [7, 2, 11]
+23:55:21 INFO cmab_impute.agent: imputed 50 / 551 cells
+23:55:47 INFO cmab_impute.agent: imputed 100 / 551 cells
+23:56:07 INFO cmab_impute.agent: imputed 150 / 551 cells
+23:56:28 INFO cmab_impute.agent: imputed 200 / 551 cells
+23:56:45 INFO cmab_impute.agent: imputed 250 / 551 cells
+23:57:06 INFO cmab_impute.agent: imputed 300 / 551 cells
+23:57:32 INFO cmab_impute.agent: imputed 350 / 551 cells
+23:57:56 INFO cmab_impute.agent: imputed 400 / 551 cells
+23:58:17 INFO cmab_impute.agent: imputed 450 / 551 cells
+23:58:50 INFO cmab_impute.agent: imputed 500 / 551 cells
+23:59:09 INFO cmab_impute.agent: imputed 550 / 551 cells
+23:59:14 INFO cmab_impute: Imputed dataset vs original notebook output: {'reference_file': 'data/reference/micp_imputed_cmab_notebook.xlsx', 'max_abs_diff_in_column_std': 2.659693260291472, 'n_cells_differing_gt_1e-6_std': 479}
+23:59:15 INFO cmab_impute.downstream: Linear Regression  RMSE 0.8140  R2 0.2765
+23:59:15 INFO cmab_impute.downstream: Lasso Regression   RMSE 0.8166  R2 0.2719
+23:59:15 INFO cmab_impute.downstream: Ridge Regression   RMSE 0.8141  R2 0.2765
+23:59:15 INFO cmab_impute.downstream: Decision Tree      RMSE 0.6161  R2 0.5855
+23:59:15 INFO cmab_impute.downstream: Random Forest      RMSE 0.5521  R2 0.6672
+23:59:15 INFO cmab_impute.downstream: AdaBoost           RMSE 0.6878  R2 0.4835
+23:59:15 INFO cmab_impute.downstream: XGBoost            RMSE 0.5056  R2 0.7209
+23:59:48 INFO cmab_impute: Done. Results in results/final

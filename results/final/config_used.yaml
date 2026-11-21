@@ -1,0 +1,95 @@
+seed: 42
+output_dir: results/final
+data:
+  raw_path: data/raw/micp_raw.xlsx
+  feature_columns:
+  - D50
+  - Cu
+  - OD600
+  - Mu
+  - Mca
+  - FCaCO3
+  - UCS
+  numeric_coerce_columns:
+  - Mca
+  - FCaCO3
+  split_row: 753
+  a_sample_fraction: 0.2935323383084577
+  benchmark_mask_path: data/processed/benchmark_mask.csv
+arms:
+  knn:
+    n_neighbors: 15
+  rf:
+    n_estimators: 100
+    max_depth: 6
+    max_features: 0.45
+    random_state: 42
+    imputer_max_iter: 1
+    n_jobs: null
+  xgb:
+    n_estimators: 60
+    max_depth: 5
+    learning_rate: 0.065
+    subsample: 0.7
+    colsample_bytree: 0.4
+    random_state: 42
+    imputer_max_iter: 2
+cmab:
+  context_dim: 10
+  hidden_sizes:
+  - 32
+  - 16
+  dropout: 0.3
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  lr_step_size: 8
+  lr_gamma: 0.8
+  grad_clip_max_norm: 0.3
+  n_episodes: 30
+  opt_steps_per_episode: 3
+  epsilon_start: 0.95
+  epsilon_decay: 0.98
+  sample_sizes:
+  - 100
+  - 50
+  - 20
+  phase_boundaries:
+  - 0.2
+  - 0.6
+  loss_margin: 0.5
+  loss_alpha: 0.5
+  loss_beta: 0.5
+baselines:
+- Mean
+- Median
+- Mode
+- KNN
+- RF
+- XGB
+downstream:
+  test_size: 0.2
+  lasso_alpha: 0.01
+  neural_net:
+    hidden_sizes:
+    - 128
+    - 64
+    - 16
+    dropout: 0.2
+    learning_rate: 0.001
+    epochs: 200
+    batch_size: 16
+    val_fraction: 0.2
+  xgb_tuned_params:
+    n_estimators: 207
+    max_depth: 5
+    learning_rate: 0.2938558449209687
+    subsample: 0.7643632340084507
+    colsample_bytree: 0.8717438097283653
+    reg_alpha: 0.5216507820254068
+    reg_lambda: 4.545064973959134
+    min_child_weight: 1
+    gamma: 0.022956521857558736
+  optuna:
+    enabled: false
+    n_trials: 50
+  shap_dependence_feature: FCaCO3

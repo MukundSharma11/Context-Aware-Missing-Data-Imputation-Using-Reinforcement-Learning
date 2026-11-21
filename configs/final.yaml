@@ -1,0 +1,90 @@
+# Final configuration used for the results reported in the paper.
+# Every value here was read from archive/notebooks/imputation_notebook.ipynb and
+# archive/notebooks/models_notebook.ipynb. Nothing is hard-coded in src/.
+
+seed: 42
+output_dir: results/final
+
+data:
+  raw_path: data/raw/micp_raw.xlsx
+  feature_columns: [D50, Cu, OD600, Mu, Mca, FCaCO3, UCS]
+  numeric_coerce_columns: [Mca, FCaCO3]   # contain typos ("0..8", " ") -> NaN
+  # Rows [0, split_row) are complete records ("A"); rows [split_row, end) are "B".
+  split_row: 753
+  # Fraction of A drawn into the benchmark so that the complete/incomplete ratio
+  # matches B: |B_complete| / |B| = 118 / 402.
+  a_sample_fraction: 0.2935323383084577
+  # Exact mask of the reported run (1 = artificially removed). Set to null to
+  # regenerate it from the seed with a platform-independent tie-break instead.
+  benchmark_mask_path: data/processed/benchmark_mask.csv
+
+# Imputer arms of the bandit (also used as stand-alone baselines).
+arms:
+  knn:
+    n_neighbors: 15
+  rf:
+    n_estimators: 100
+    max_depth: 6
+    max_features: 0.45
+    random_state: 42
+    imputer_max_iter: 1
+    # Keep single-threaded: with n_jobs > 1 the trees' predictions are summed in
+    # thread-completion order, which changes the last bit from run to run.
+    n_jobs: null
+  xgb:
+    n_estimators: 60
+    max_depth: 5
+    learning_rate: 0.065
+    subsample: 0.7
+    colsample_bytree: 0.4
+    random_state: 42
+    imputer_max_iter: 2
+
+# The 13 hyperparameters of the optimal CMAB run (row "Optimal" in
+# results/hyperparameter_grid.csv).
+cmab:
+  context_dim: 10
+  hidden_sizes: [32, 16]
+  dropout: 0.3
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  lr_step_size: 8
+  lr_gamma: 0.8
+  grad_clip_max_norm: 0.3
+  n_episodes: 30
+  opt_steps_per_episode: 3
+  epsilon_start: 0.95
+  epsilon_decay: 0.98
+  sample_sizes: [100, 50, 20]          # exploration / learning / refinement
+  phase_boundaries: [0.2, 0.6]         # fraction of episodes
+  loss_margin: 0.5
+  loss_alpha: 0.5                      # ranking weight
+  loss_beta: 0.5                       # regret weight
+
+baselines: [Mean, Median, Mode, KNN, RF, XGB]
+
+downstream:
+  test_size: 0.2
+  lasso_alpha: 0.01
+  neural_net:
+    hidden_sizes: [128, 64, 16]
+    dropout: 0.2
+    learning_rate: 0.001
+    epochs: 200
+    batch_size: 16
+    val_fraction: 0.2
+  # Best parameters found by Optuna in the original study (50 TPE trials).
+  xgb_tuned_params:
+    n_estimators: 207
+    max_depth: 5
+    learning_rate: 0.2938558449209687
+    subsample: 0.7643632340084507
+    colsample_bytree: 0.8717438097283653
+    reg_alpha: 0.5216507820254068
+    reg_lambda: 4.545064973959134
+    min_child_weight: 1
+    gamma: 0.022956521857558736
+  optuna:
+    enabled: false        # set true (or pass --tune) to re-run the search
+    n_trials: 50
+  shap_dependence_feature: FCaCO3

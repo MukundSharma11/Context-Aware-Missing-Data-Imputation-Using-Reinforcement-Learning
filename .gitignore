@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Run outputs (results/final is committed as the reference run)
+results/*
+!results/final/
+!results/hyperparameter_grid.csv
+external/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

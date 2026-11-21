@@ -1,0 +1,4 @@
+# Extra dependencies for the optional GAIN baseline (scripts/run_gain_baseline.py).
+-r requirements.txt
+tensorflow==2.19.0
+tqdm

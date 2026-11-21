@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Context-Aware Missing Data Imputation Using Reinforcement Learning"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/MukundSharma11/Context-Aware-Missing-Data-Imputation-Using-Reinforcement-Learning"
+authors:
+  - family-names: Pandey
+    given-names: Shivam
+    affiliation: "Department of Civil and Environmental Engineering, Indian Institute of Technology Patna"
+  - family-names: Sharma
+    given-names: Mukund
+  - family-names: Ray
+    given-names: Ravi
+keywords:
+  - missing data imputation
+  - reinforcement learning
+  - contextual multi-armed bandit
+  - microbially induced calcite precipitation
+  - SHAP
+preferred-citation:
+  type: article
+  title: "Context-Aware Missing Data Imputation Using Reinforcement Learning"
+  authors:
+    - family-names: Pandey
+      given-names: Shivam
+    - family-names: Sharma
+      given-names: Mukund
+    - family-names: Ray
+      given-names: Ravi
+  year: 2026
+  # TODO after acceptance: journal, volume, pages, doi

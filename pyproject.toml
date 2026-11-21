@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmab-impute"
+version = "1.0.0"
+description = "Context-aware missing-data imputation with a contextual multi-armed bandit and a deep Q-network"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Shivam Pandey" },
+    { name = "Mukund Sharma" },
+    { name = "Ravi Ray" },
+]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "xgboost",
+    "torch",
+    "matplotlib",
+    "seaborn",
+    "missingno",
+    "shap",
+    "optuna",
+    "openpyxl",
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Repository = "https://github.com/MukundSharma11/Context-Aware-Missing-Data-Imputation-Using-Reinforcement-Learning"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end run on configs/smoke.yaml (about a minute)"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::sklearn.exceptions.ConvergenceWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["archive"]

@@ -1,0 +1,20 @@
+# Tiny configuration for the smoke test and quick checks (about 1 minute on a laptop).
+# Inherits everything from final.yaml and overrides the expensive settings.
+base: final.yaml
+output_dir: results/smoke
+
+data:
+  max_rows_per_split: 60        # keep only the first 60 rows of A and of B
+  benchmark_mask_path: null     # the shipped mask only fits the full dataset
+
+arms:
+  rf:
+    n_estimators: 10
+
+cmab:
+  n_episodes: 3
+  sample_sizes: [6, 4, 2]
+
+downstream:
+  neural_net:
+    epochs: 3
