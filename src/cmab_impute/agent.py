@@ -39,12 +39,14 @@ class CMABImputer:
         self.cfg = cfg
         self.arms_cfg = arms_cfg
         self.seed = seed
-        self.fill = cfg.get("missing_feature_fill", "target_column_mean")
+        self.fill = cfg.get("missing_feature_fill", "own_column_mean")
         self.model = ContextualBanditModel(cfg["context_dim"], N_ARMS, cfg["hidden_sizes"],
-                                           cfg["dropout"], seed=seed)
+                                           cfg["dropout"], seed=seed,
+                                           dropout_layers=cfg.get("dropout_layers", "first"))
         self.optimizer = optim.Adam(self.model.parameters(), lr=cfg["learning_rate"],
                                     weight_decay=cfg["weight_decay"])
-        self.criterion = CombinedBanditLoss(cfg["loss_margin"], cfg["loss_alpha"], cfg["loss_beta"])
+        self.criterion = CombinedBanditLoss(cfg["loss_margin"], cfg["loss_alpha"], cfg["loss_beta"],
+                                            ranking_pairs=cfg.get("ranking_pairs", "all"))
         self.scheduler = optim.lr_scheduler.StepLR(self.optimizer, step_size=cfg["lr_step_size"],
                                                    gamma=cfg["lr_gamma"])
         self.rng = np.random.RandomState(seed)

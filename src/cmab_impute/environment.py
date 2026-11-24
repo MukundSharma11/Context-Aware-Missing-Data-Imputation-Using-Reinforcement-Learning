@@ -13,7 +13,7 @@ log = logging.getLogger(__name__)
 N_ARMS = len(ARM_NAMES)
 
 
-def get_context(df: pd.DataFrame, row: int, col: int, missing_feature_fill: str = "target_column_mean") -> np.ndarray:
+def get_context(df: pd.DataFrame, row: int, col: int, missing_feature_fill: str = "own_column_mean") -> np.ndarray:
     """Context vector for cell (row, col), computed from the current state of ``df``.
 
     Layout: ``[row feature values..., target-column mean, std, missing ratio]``,
@@ -21,10 +21,10 @@ def get_context(df: pd.DataFrame, row: int, col: int, missing_feature_fill: str 
 
     ``missing_feature_fill`` controls how gaps in the row are filled:
 
-    * ``"target_column_mean"`` (used for the reported results): every gap in the row
-      gets the mean of the column being imputed.
-    * ``"own_column_mean"``: every gap gets the mean of its own column, as written in
-      the method description of the paper.
+    * ``"own_column_mean"`` (the method in the paper): every gap gets the mean of its
+      own column.
+    * ``"target_column_mean"``: every gap gets the mean of the column being imputed.
+      This is what the original notebook did (see configs/ablations/).
     """
     n_features = df.shape[1]
     context = np.zeros(n_features + 3)

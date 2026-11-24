@@ -1,0 +1,9 @@
+# The original notebook's implementation: other gaps in a record are filled with
+# the mean of the column being imputed, and the ranking loss counts only wrongly
+# ordered pairs. Reproduces the first public results/final (pooled RMSE 0.6237).
+base: ../final.yaml
+output_dir: results/ablations/original_notebook
+
+cmab:
+  missing_feature_fill: target_column_mean
+  ranking_pairs: violated

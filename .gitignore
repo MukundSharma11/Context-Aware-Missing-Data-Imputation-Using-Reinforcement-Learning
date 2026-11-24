@@ -14,6 +14,7 @@ venv/
 results/*
 !results/final/
 !results/hyperparameter_grid.csv
+!results/ablation_summary.csv
 external/
 
 # OS / editors

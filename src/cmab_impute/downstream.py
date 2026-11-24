@@ -1,4 +1,8 @@
-"""Downstream task: predict UCS from the imputed dataset with nine regressors."""
+"""Downstream task: predict UCS from the imputed dataset with nine regressors.
+
+The models are compared by repeated k-fold cross-validation (mean and standard deviation
+over all folds). One seeded 80/20 split is kept for permutation importance and SHAP.
+"""
 
 from __future__ import annotations
 
@@ -10,7 +14,7 @@ import torch
 from sklearn.ensemble import AdaBoostRegressor, RandomForestRegressor
 from sklearn.linear_model import Lasso, LinearRegression, Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import RepeatedKFold, train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeRegressor
 from torch import nn, optim
@@ -123,37 +127,73 @@ def tune_xgb(X_train, y_train, n_trials: int, seed: int) -> dict:
     return study.best_params
 
 
+def _sklearn_models(cfg: dict, xgb_params: dict, seed: int) -> dict:
+    return {
+        "Linear Regression": lambda: LinearRegression(),
+        "Lasso Regression": lambda: Lasso(alpha=cfg["lasso_alpha"]),
+        "Ridge Regression": lambda: Ridge(),
+        "Decision Tree": lambda: DecisionTreeRegressor(random_state=seed),
+        "Random Forest": lambda: RandomForestRegressor(random_state=seed),
+        "AdaBoost": lambda: AdaBoostRegressor(random_state=seed),
+        "XGBoost": lambda: XGBRegressor(random_state=seed),
+        "XGBoost + Optuna": lambda: XGBRegressor(**xgb_params, random_state=seed),
+    }
+
+
+MODEL_ORDER = ["Linear Regression", "Lasso Regression", "Ridge Regression", "Decision Tree", "Random Forest",
+               "AdaBoost", "XGBoost", "Neural Network", "XGBoost + Optuna"]
+
+
+def cross_validate(data: pd.DataFrame, cfg: dict, xgb_params: dict, seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Repeated k-fold CV of the nine models. Returns (per-fold scores, mean and SD per model)."""
+    scaled = pd.DataFrame(StandardScaler().fit_transform(data), columns=data.columns)
+    X, y = scaled.iloc[:, :-1], scaled.iloc[:, -1]
+    cv = cfg["cv"]
+    splitter = RepeatedKFold(n_splits=cv["n_splits"], n_repeats=cv["n_repeats"], random_state=seed)
+    models = _sklearn_models(cfg, xgb_params, seed)
+    rows = []
+    for k, (train, test) in enumerate(splitter.split(X)):
+        X_tr, X_te, y_tr, y_te = X.iloc[train], X.iloc[test], y.iloc[train], y.iloc[test]
+        for name, make in models.items():
+            rows.append({"fold": k, **_scores(name, y_te, make().fit(X_tr, y_tr).predict(X_te))})
+        y_nn, _ = train_mlp(X_tr, y_tr, X_te, cfg["neural_net"], seed)
+        rows.append({"fold": k, **_scores("Neural Network", y_te, y_nn)})
+    folds = pd.DataFrame(rows)
+    summary = (folds.groupby("model")[["rmse", "mse", "mae", "r2"]].agg(["mean", "std"])
+               .reindex(MODEL_ORDER))
+    summary.columns = [f"{metric}_{stat}" for metric, stat in summary.columns]
+    summary = summary.reset_index()
+    for _, r in summary.iterrows():
+        log.info("CV %-18s RMSE %.3f ± %.3f  R2 %.3f ± %.3f", r["model"], r["rmse_mean"], r["rmse_std"],
+                 r["r2_mean"], r["r2_std"])
+    return folds, summary
+
+
 def run_downstream(data: pd.DataFrame, cfg: dict, seed: int) -> dict:
-    """Train the nine regressors. Returns metrics, fitted tuned XGBoost and the splits."""
+    """Fit the nine regressors on one seeded split (also used for SHAP) and, if
+    ``cfg["cv"]`` is set, cross-validate them.
+
+    Returns the hold-out scores, the CV scores (None without CV), the fitted tuned XGBoost and the split."""
     X_train, X_test, y_train, y_test = prepare(data, cfg, seed)
     importance = permutation_importance(X_train, X_test, y_train, y_test, seed)
-
-    sk_models = {
-        "Linear Regression": LinearRegression(),
-        "Lasso Regression": Lasso(alpha=cfg["lasso_alpha"]),
-        "Ridge Regression": Ridge(),
-        "Decision Tree": DecisionTreeRegressor(random_state=seed),
-        "Random Forest": RandomForestRegressor(random_state=seed),
-        "AdaBoost": AdaBoostRegressor(random_state=seed),
-        "XGBoost": XGBRegressor(random_state=seed),
-    }
-    rows, predictions = [], {}
-    for name, model in sk_models.items():
-        predictions[name] = model.fit(X_train, y_train).predict(X_test)
-        rows.append(_scores(name, y_test, predictions[name]))
-        log.info("%-18s RMSE %.4f  R2 %.4f", name, rows[-1]["rmse"], rows[-1]["r2"])
-
-    predictions["Neural Network"], nn_history = train_mlp(X_train, y_train, X_test, cfg["neural_net"], seed)
-    rows.append(_scores("Neural Network", y_test, predictions["Neural Network"]))
 
     params = dict(cfg["xgb_tuned_params"])
     if cfg["optuna"]["enabled"]:
         params = tune_xgb(X_train, y_train, cfg["optuna"]["n_trials"], seed)
         log.info("Optuna best params: %s", params)
-    xgb_tuned = XGBRegressor(**params, random_state=seed).fit(X_train, y_train)
-    predictions["XGBoost + Optuna"] = xgb_tuned.predict(X_test)
-    rows.append(_scores("XGBoost + Optuna", y_test, predictions["XGBoost + Optuna"]))
+    cv_folds, cv_summary = cross_validate(data, cfg, params, seed) if cfg.get("cv") else (None, None)
 
-    return {"metrics": pd.DataFrame(rows), "importance": importance, "nn_history": nn_history,
-            "xgb_tuned": xgb_tuned, "xgb_params": params, "predictions": predictions,
-            "X_test": X_test, "y_test": y_test}
+    rows, predictions = [], {}
+    for name, make in _sklearn_models(cfg, params, seed).items():
+        model = make().fit(X_train, y_train)
+        predictions[name] = model.predict(X_test)
+        rows.append(_scores(name, y_test, predictions[name]))
+        if name == "XGBoost + Optuna":
+            xgb_tuned = model
+    predictions["Neural Network"], nn_history = train_mlp(X_train, y_train, X_test, cfg["neural_net"], seed)
+    rows.append(_scores("Neural Network", y_test, predictions["Neural Network"]))
+    holdout = pd.DataFrame(rows).set_index("model").reindex(MODEL_ORDER).reset_index()
+
+    return {"cv_summary": cv_summary, "cv_folds": cv_folds, "metrics": holdout, "importance": importance,
+            "nn_history": nn_history, "xgb_tuned": xgb_tuned, "xgb_params": params,
+            "predictions": predictions, "X_test": X_test, "y_test": y_test}

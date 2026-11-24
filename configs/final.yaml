@@ -1,6 +1,8 @@
 # Final configuration used for the results reported in the paper.
-# Every value here was read from archive/notebooks/imputation_notebook.ipynb and
-# archive/notebooks/models_notebook.ipynb. Nothing is hard-coded in src/.
+# Hyperparameter values were read from archive/notebooks/imputation_notebook.ipynb
+# and archive/notebooks/models_notebook.ipynb. The context fill and the ranking
+# loss follow the paper rather than the notebook (docs/implementation_notes.md).
+# Nothing is hard-coded in src/.
 
 seed: 42
 output_dir: results/final
@@ -17,6 +19,8 @@ data:
   # Exact mask of the reported run (1 = artificially removed). Set to null to
   # regenerate it from the seed with a platform-independent tie-break instead.
   benchmark_mask_path: data/processed/benchmark_mask.csv
+  # true: leave records with no value in any column out of the modelling dataset.
+  drop_empty_records: false
 
 # Imputer arms of the bandit (also used as stand-alone baselines).
 arms:
@@ -60,11 +64,17 @@ cmab:
   loss_margin: 0.5
   loss_alpha: 0.5                      # ranking weight
   loss_beta: 0.5                       # regret weight
+  # Implementation details; configs/ablations/ tests the alternatives.
+  missing_feature_fill: own_column_mean      # gaps in the context row -> mean of their own column
+  dropout_layers: first                      # dropout after the first hidden layer only
+  ranking_pairs: all                         # ranking hinge over every pair with R_i > R_j (Eq. 3)
 
 baselines: [Mean, Median, Mode, KNN, RF, XGB]
 
 downstream:
-  test_size: 0.2
+  test_size: 0.2            # one seeded 80/20 split: model comparison, permutation importance and SHAP
+  # Optional repeated k-fold cross-validation of the nine models, e.g.
+  # cv: {n_splits: 5, n_repeats: 5}
   lasso_alpha: 0.01
   neural_net:
     hidden_sizes: [128, 64, 16]

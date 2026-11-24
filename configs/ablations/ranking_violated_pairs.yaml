@@ -1,0 +1,7 @@
+# final.yaml with the ranking loss counting only wrongly ordered pairs (Q_j > Q_i),
+# as the original notebook did.
+base: ../final.yaml
+output_dir: results/ablations/ranking_violated_pairs
+
+cmab:
+  ranking_pairs: violated

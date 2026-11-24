@@ -1,32 +1,33 @@
 {
   "cmab_benchmark": {
-    "rmse_pooled": 0.6237025714910671,
-    "r2_pooled": 0.5454117478309848,
-    "rmse_mean_of_columns": 0.5840993054839693,
-    "r2_mean_of_columns": 0.47108620558244685
+    "rmse_pooled": 0.608124548218787,
+    "r2_pooled": 0.5678363758884203,
+    "rmse_mean_of_columns": 0.5490196002591682,
+    "r2_mean_of_columns": 0.5841862219261856
   },
   "cmab_strategy_mix_benchmark_pct": {
-    "KNN": 40.4,
-    "RF": 41.7,
-    "XGB": 17.9
+    "KNN": 44.4,
+    "RF": 39.5,
+    "XGB": 16.1
   },
+  "n_records_master": 1155,
   "n_imputed_master": 551,
   "reference_check": {
     "reference_file": "data/reference/micp_imputed_cmab_notebook.xlsx",
-    "max_abs_diff_in_column_std": 2.659693260291472,
-    "n_cells_differing_gt_1e-6_std": 479
+    "max_abs_diff_in_column_std": 2.903290320144124,
+    "n_cells_differing_gt_1e-6_std": 474
   },
   "downstream_best": {
-    "best_model": "XGBoost",
-    "rmse": 0.5055928774288875,
-    "r2": 0.7209191777922023
+    "best_model": "XGBoost + Optuna",
+    "rmse": 0.4708901147721411,
+    "r2": 0.7579383824580799
   },
   "runtime_seconds": {
-    "data": 2.9,
-    "baselines": 1.4,
-    "cmab_benchmark": 3398.2,
-    "cmab_master": 3099.7,
-    "downstream": 33.6
+    "data": 4.5,
+    "baselines": 2.1,
+    "cmab_benchmark": 2442.8,
+    "cmab_master": 2907.5,
+    "downstream": 26.9
   },
   "environment": {
     "python": "3.12.16",

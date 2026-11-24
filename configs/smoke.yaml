@@ -16,5 +16,8 @@ cmab:
   sample_sizes: [6, 4, 2]
 
 downstream:
+  cv:
+    n_splits: 3
+    n_repeats: 1
   neural_net:
     epochs: 3

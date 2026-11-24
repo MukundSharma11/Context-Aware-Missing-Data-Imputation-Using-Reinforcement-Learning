@@ -1,7 +1,7 @@
 run,hidden_sizes,dropout,learning_rate,weight_decay,lr_scheduler,grad_clip_max_norm,opt_steps_per_episode,n_episodes,epsilon_start,epsilon_decay,sample_sizes,loss_margin,loss_alpha_beta,rmse_mean_of_columns,notes
-2A,64/32,0.6,0.0003,0.001,,,3,6,0.5,0.99,40/20/10,0.05,0.8/0.2,0.689,no LR scheduler; no gradient clipping
-2C,32/16,0.4,0.0005,0.0005,,0.5,3,12,0.6,0.97,50/30/15,0.1,0.9/0.1,0.681,no LR scheduler
+2A,64/32,0.6,0.0003,0.001,,,3,6,0.5,0.99,40/20/10,0.05,0.8/0.2,0.689,LR scheduler and gradient clipping used but not recorded
+2C,32/16,0.4,0.0005,0.0005,,0.5,3,12,0.6,0.97,50/30/15,0.1,0.9/0.1,0.681,LR scheduler used but not recorded
 4R1,32/16,0.4,0.0007,0.0002,6 / 0.85,0.8,3,15,0.6,0.97,50/30/15,0.07,0.93/0.07,0.693,
 7A,32/16,0.6,0.0005,0.0005,4 / 0.8,0.3,2,15,0.8,0.98,50/30/15,0.15,0.75/0.25,0.675,
 8,32/16,0.6,0.0005,0.0005,4 / 0.8,0.3,1,15,0.8,0.98,50/30/15,0.15,0.75/0.25,0.687,
-Optimal,32/16,0.3,0.0005,0.0001,8 / 0.8,0.3,3,30,0.95,0.98,100/50/20,0.5,0.5/0.5,0.574,configs/final.yaml; earlier runs were unseeded single runs
+Optimal,32/16,0.3,0.0005,0.0001,8 / 0.8,0.3,3,30,0.95,0.98,100/50/20,0.5,0.5/0.5,0.549,final run (configs/final.yaml; results/final); the other runs were single unseeded runs of the original notebook implementation

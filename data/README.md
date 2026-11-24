@@ -2,7 +2,7 @@
 
 ## `raw/micp_raw.xlsx`: the input
 
-The MICP (microbially induced calcite precipitation) dataset compiled from published laboratory studies. One sheet, 1,155 records × 7 variables, 551 missing cells:
+The MICP (microbially induced calcite precipitation) dataset compiled from 105 published laboratory studies, listed in [`SOURCES.md`](SOURCES.md). One sheet of 1,155 rows × 7 variables with **551 missing cells**:
 
 | Column | Meaning | Unit | Missing |
 |---|---|---|---|
@@ -14,7 +14,7 @@ The MICP (microbially induced calcite precipitation) dataset compiled from publi
 | `FCaCO3` | calcite content | % | 87 |
 | `UCS` | unconfined compressive strength (prediction target) | kPa | 7 |
 
-Rows 0–752 (block **A**) are complete records. Rows 753–1154 (block **B**) are the 402 records from studies that report only some variables: 284 of them have at least one gap.
+Rows 0–752 (block **A**) are complete records. Rows 753–1154 (block **B**) are the 402 rows from studies that report only some variables: 284 of them have at least one gap, and 5 of these are completely empty.
 
 Two cells contain typos and are read as missing (`Mca` = `0..8` and `FCaCO3` = `" "`). That is why `Mca` and `FCaCO3` have one more gap each than the Excel file seems to show. This happens in `cmab_impute.data.load_raw`, and the raw file is left unedited.
 
@@ -47,4 +47,4 @@ Kept for provenance only.
 
 ## License
 
-The compiled dataset is released under CC BY 4.0. Please cite the paper (see the main README) and the original studies the records come from.
+The compiled dataset is released under CC BY 4.0. Please cite the paper (see the main README) and the original studies the records come from ([`SOURCES.md`](SOURCES.md)).

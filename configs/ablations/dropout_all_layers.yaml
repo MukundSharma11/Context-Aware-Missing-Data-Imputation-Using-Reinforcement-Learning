@@ -1,0 +1,6 @@
+# final.yaml with dropout after both hidden layers instead of the first only.
+base: ../final.yaml
+output_dir: results/ablations/dropout_all_layers
+
+cmab:
+  dropout_layers: all

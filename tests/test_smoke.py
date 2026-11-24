@@ -43,6 +43,16 @@ def test_loss_penalises_wrong_ordering():
     assert float(bad) > 0.0
 
 
+def test_ranking_pairs_all_penalises_pairs_inside_margin():
+    rewards = torch.tensor([[0.0, -1.0, -2.0]])
+    q = torch.tensor([[0.2, 0.1, 0.0]])   # right order, but gaps smaller than the margin
+    _, rank_violated, _ = CombinedBanditLoss(0.5, ranking_pairs="violated")(q, rewards)
+    _, rank_all, _ = CombinedBanditLoss(0.5, ranking_pairs="all")(q, rewards)
+    assert float(rank_violated) == 0.0
+    # pairs (0,1), (1,2), (0,2): hinges 0.4, 0.4, 0.3 -> mean 11/30
+    assert abs(float(rank_all) - 11 / 30) < 1e-6
+
+
 def test_masked_metrics_perfect_imputation():
     truth = pd.DataFrame({"a": [1.0, 2.0, 3.0, 4.0], "b": [0.5, 1.5, 2.5, 3.5]})
     mask = pd.DataFrame({"a": [True, True, False, False], "b": [False, True, True, False]})
@@ -64,4 +74,11 @@ def test_pipeline_end_to_end(tmp_path):
     imputed = pd.read_csv(tmp_path / "data" / "micp_imputed_cmab.csv")
     assert not imputed.isna().any().any()
     assert (tmp_path / "downstream" / "model_metrics.csv").exists()
+    assert (tmp_path / "downstream" / "model_metrics_cv.csv").exists()
     assert json.loads((tmp_path / "summary.json").read_text())["downstream_best"] is not None
+
+    # Rebuilding from the saved imputation log reproduces the run exactly.
+    metrics = pd.read_csv(tmp_path / "downstream" / "model_metrics_cv.csv")
+    run(cfg, reuse_imputation=True)
+    pd.testing.assert_frame_equal(pd.read_csv(tmp_path / "data" / "micp_imputed_cmab.csv"), imputed)
+    pd.testing.assert_frame_equal(pd.read_csv(tmp_path / "downstream" / "model_metrics_cv.csv"), metrics)

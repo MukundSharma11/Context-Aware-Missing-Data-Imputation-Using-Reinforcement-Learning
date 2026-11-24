@@ -10,17 +10,23 @@ from torch import nn
 class CombinedBanditLoss(nn.Module):
     """``alpha * L_rank + beta * L_regret``.
 
-    * Ranking: for every arm pair (i, j) with ``R_i > R_j`` whose Q-values are in the
-      wrong order (``Q_j > Q_i``), add ``max(0, margin + Q_j - Q_i)``; average over
-      those pairs.
+    * Ranking: add ``max(0, margin + Q_j - Q_i)`` for arm pairs (i, j) with
+      ``R_i > R_j`` and average over the pairs counted. With ``ranking_pairs="all"``
+      (Eq. 3 of the paper) every such pair is counted. With ``"violated"``, what the
+      original notebook did, only pairs whose Q-values are in the wrong order
+      (``Q_j > Q_i``) are counted.
     * Regret: ``mean_b max(0, Q[b, argmax Q] - Q[b, argmax R])``.
 
-    The explicit loops keep the floating-point summation order of the original run,
-    so results match it exactly. The batch is at most 100 contexts x 3 arms.
+    The explicit loops keep the floating-point summation order of the original
+    notebook, so its results can be reproduced exactly (configs/ablations/). The batch is at most 100 contexts x 3 arms.
     """
 
-    def __init__(self, margin: float = 0.5, alpha: float = 0.5, beta: float = 0.5):
+    def __init__(self, margin: float = 0.5, alpha: float = 0.5, beta: float = 0.5,
+                 ranking_pairs: str = "all"):
         super().__init__()
+        if ranking_pairs not in ("violated", "all"):
+            raise ValueError(f"ranking_pairs must be 'violated' or 'all', got {ranking_pairs!r}")
+        self.violated_only = ranking_pairs == "violated"
         self.margin = margin
         self.alpha = alpha
         self.beta = beta
@@ -32,7 +38,8 @@ class CombinedBanditLoss(nn.Module):
         for b in range(batch_size):
             for i in range(n_arms):
                 for j in range(n_arms):
-                    if rewards[b, i] > rewards[b, j] and q_values[b, j] > q_values[b, i]:
+                    if rewards[b, i] > rewards[b, j] and (
+                            not self.violated_only or q_values[b, j] > q_values[b, i]):
                         total += F.relu(self.margin + q_values[b, j] - q_values[b, i])
                         n_pairs += 1
         return total / max(n_pairs, 1)

@@ -16,6 +16,7 @@ data:
   split_row: 753
   a_sample_fraction: 0.2935323383084577
   benchmark_mask_path: data/processed/benchmark_mask.csv
+  drop_empty_records: false
 arms:
   knn:
     n_neighbors: 15
@@ -59,6 +60,9 @@ cmab:
   loss_margin: 0.5
   loss_alpha: 0.5
   loss_beta: 0.5
+  missing_feature_fill: own_column_mean
+  dropout_layers: first
+  ranking_pairs: all
 baselines:
 - Mean
 - Median
