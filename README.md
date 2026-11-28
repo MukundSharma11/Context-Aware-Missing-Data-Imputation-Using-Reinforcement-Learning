@@ -1,6 +1,6 @@
 # Context-Aware Missing Data Imputation Using Reinforcement Learning
 
-Code and data for the paper *Context-Aware Missing Data Imputation Using Reinforcement Learning* (Pandey, Sharma and Ray).
+Code and data for the paper *Context-Aware Missing Data Imputation Using Reinforcement Learning*.
 
 > **Branch:** the code and results for the paper are on **`master`**, the primary branch of this repository. Please use `master`, not `main`.
 
